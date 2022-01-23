@@ -3,6 +3,7 @@ Instructions are 16 bit words with the following segmentation:
 IIII SSSS DDDT JJJP
 
 | Key  | Size   | Description                                                  |
+|------|--------|--------------------------------------------------------------|
 | IIII | 4 bits | Instruction bits, allows for up to 16 instructions           |
 | P    | 1 bit  | Positive/Negative (modifier for the instruction)             |
 | DDD  | 3 bits | Destination (for instructions with a destination) Also used for second part of instruction |
