@@ -14,25 +14,25 @@ IIII SSSS DDDT JJJP
 Instructions:
 | Bits | Mod | Action |
 |------|-----|--------|
-| 0000 |  1  | Set Destination to value in Source |
-| 0000 |  0  | Set Destination to 0 |
-| 0001 |  1  | Set Dest to 1 |
-| 0001 | 0 | Set Dest to -1 (signed value) | 
-| 0010 | 1 | Increment Source and set to ALU Out register |
-| 0010 | 0 | Decrement Source and set to ALU Out register |
-| 0011 | 1 | Add Source to Dest and set to ALU Out register |
-| 0011 | 0 | Subtract Source to Dest and set to ALU Out register |
-| 0100 | 1 | Multiply Source with Dest and set to ALU Out register |
-| 0100 | 0 | Divide Source with Dest and set to ALU Out register |
-| 0101 | 1 | AND Source with Dest and set to ALU Out register |
-| 0101 | 0 | OR Source with Dest and set to ALU Out register |
-| 0110 | 1 | NOT Source with Dest and set to ALU Out register |
-| 0110 | 0 | Negate Source with Dest and set to ALU Out register |
-| 0111 | 1 | bit shift Source Left (<<) and set to ALU Out register |
-| 0111 | 0 | bit shift Source Right (>>) and set to ALU Out register |
-| 1000 | 1 | Set Destination to value in next 2 bytes |
-| 1001 | 1 | Function Call (stack increment) |
-| 1001 | 0 | Function Return (stack decrement) |
+| 0000 |  1  | [Set Destination to value in Source](cpy) |
+| 0000 |  0  | [Set Destination to 0](st0) |
+| 0001 |  1  | [Set Dest to 1](st1) |
+| 0001 | 0 | [Set Dest to -1](stn) (signed value) | 
+| 0010 | 1 | [Increment Source and set to ALU Out register](inc) |
+| 0010 | 0 | [Decrement Source and set to ALU Out register](dec) |
+| 0011 | 1 | [Add Source to Dest and set to ALU Out register](add) |
+| 0011 | 0 | [Subtract Source to Dest and set to ALU Out register](sub) |
+| 0100 | 1 | [Multiply Source with Dest and set to ALU Out register](mul) |
+| 0100 | 0 | [Divide Source with Dest and set to ALU Out register](div) |
+| 0101 | 1 | [AND Source with Dest and set to ALU Out register](and) |
+| 0101 | 0 | [OR Source with Dest and set to ALU Out register](orr) |
+| 0110 | 1 | [NOT Source with Dest and set to ALU Out register](not) |
+| 0110 | 0 | [Negate Source with Dest and set to ALU Out register](neg) |
+| 0111 | 1 | [bit shift Source Left (<<) and set to ALU Out register](bsl) |
+| 0111 | 0 | [bit shift Source Right (>>) and set to ALU Out register](bsr) |
+| 1000 | 1 | [Set Destination to value in next 2 bytes](set) |
+| 1001 | 1 | [Function Call (stack increment)](fnc) |
+| 1001 | 0 | [Function Return (stack decrement)](fnr) |
 
 Jump modifiers
 
