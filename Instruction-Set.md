@@ -33,3 +33,15 @@ Instructions:
 | 1000 | 1 | Set Destination to value in next 2 bytes |
 | 1001 | 1 | Function Call (stack increment) |
 | 1001 | 0 | Function Return (stack decrement) |
+
+
+| Bits | Jumps |
+|------|-------|
+| 000 | No Jump |
+| 001 | If Comp > 0 jump |
+| 010 | If Comp = 0 jump |
+| 011 | If Comp >= 0 jump |
+| 100 | if comp < 0 jump |
+| 101 | if comp <= 0 jump |
+| 110 | if comp != 0 jump |
+| 111 | jump |
