@@ -11,4 +11,4 @@ The Memory structure is as follows (note word-size is 16 bits, size units are in
 | 0x4000 - 0x7FFF | 16kw  | User RAM           |
 | 0x8000 - 0xFFFF | 32kw  | User ROM           |
 
-The [Instruction Set](Instruction-Set.md) is small but should be turing complete.
+The [Instruction Set](Instruction-Set) is small but should be turing complete.
