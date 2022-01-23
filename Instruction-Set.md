@@ -34,6 +34,7 @@ Instructions:
 | 1001 | 1 | Function Call (stack increment) |
 | 1001 | 0 | Function Return (stack decrement) |
 
+Jump modifiers
 
 | Bits | Jumps |
 |------|-------|
@@ -45,3 +46,23 @@ Instructions:
 | 101 | if comp <= 0 jump |
 | 110 | if comp != 0 jump |
 | 111 | jump |
+
+Source / Destination modifiers:
+NOTE: Read only registers all have the Most Significant Bit set to 1, so they require 4 bits to access, as Destination is only 3 bits they are protected from being written to. 
+
+| Bits | Read/Write | Use |
+|------|------------|-----|
+| SSSS | R  | Source addressing, 4 bits long, used for read only registers |
+|  DDD | RW | Destination addressing, 3 bits long, used for read/write registers |
+| 0000 | RW | Jump Register (if jump instruction set this is the address to jump to). |
+| 0001 | RW | Memory Address Register |
+| 0010 | RW | Memory Data Register (value to write to or read from memory) |
+| 0011 | RW | General Purpose registers |
+| 0100 | RW | GP |
+| 0101 | RW | GP |
+| 0110 | RW | GP |
+| 0111 | RW | General Purpose registers |
+| 1000 | R  | Instruction Register |
+| 1001 | R  | PC |
+| 1010 | R  | Stack Register |
+| 1011 | R  | ALU Output Register (Holds copy of last ALU operation result) |
