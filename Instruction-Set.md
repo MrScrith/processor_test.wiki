@@ -10,3 +10,9 @@ IIII SSSS DDDT JJJP
 | SSSS | 4 bits | Source, or first part of instruction                         |
 | JJJ  | 3 bits | Jump, acts on the flags register                             |
 | T    | 1 bit  | Signed/Unsigned operation                                    |
+
+Instructions:
+| Bits | Mod | Action |
+|------|-----|--------|
+| 0000 |  1  | Set Destination to value in Source |
+| 0000 |  0  | Set Destination to 0 |
