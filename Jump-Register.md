@@ -4,4 +4,8 @@ The Jump Register is the address to jump to for the Jump part of an instruction.
 
 The Jump Register is Read and Write accessible by any instruction.
 
-When used as a Destination the address is 000, when used as a Source the address is 0000.
+## Address
+| bits | Use |
+|------|-----|
+|  000 | Used as a **B** or Destination in an instruction |
+| 0000 | Used as an **A** or Source in an instruction |
