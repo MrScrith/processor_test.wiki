@@ -1,7 +1,8 @@
-Welcome to the PyBox CPU wiki!
+# Welcome
 
 The CPU under test here is designed with the intention of making a Minecraft MOD with this design as the cpu/computer, so this is designed for an environment where there are limited clock cycles handled per call (to be called in the 'tick' event in MC). It is also designed to have user-created objects for the ROM (will have some pre-defined but will leave the design simple so others can create their own), and for peripherals.
 
+# Memory Map
 The Memory structure is as follows (note word-size is 16 bits, size units are in kilo-words.
 
 | Address range   | Size  | Purpose            |
@@ -11,8 +12,10 @@ The Memory structure is as follows (note word-size is 16 bits, size units are in
 | 0x4000 - 0x7FFF | 16kw  | User RAM           |
 | 0x8000 - 0xFFFF | 32kw  | User ROM           |
 
+# Instructions
 The [Instruction Set](Instruction-Set) is small but should be turing complete.
 
+# Registers
 The PyBox CPU has two different sizes for register addressing bits, 3 or 4 depending on if it's a read/write or read-only register, read/write registers are 3 bits long address, read-only are 4 bit long addressing. This applies to "Source" (A) or Destination (B) addressing.
 
 | 3 bit | 4 bit | Read/Write | Name |
