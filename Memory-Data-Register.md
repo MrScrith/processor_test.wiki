@@ -9,7 +9,5 @@ The Memory Data Register is Read and Write accessible by any instruction.
 # Address
 | bits | Use |
 |------|-----|
-|  000 | Used as a **B** or Destination in an instruction |
-| 0000 | Used as an **A** or Source in an instruction |
-
-The Error Flag will be set when an attempt is made to write to a memory location in OS ROM memory range.
+|  010 | Used as a **B** or Destination in an instruction |
+| 0010 | Used as an **A** or Source in an instruction |
