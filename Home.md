@@ -15,40 +15,44 @@ The Memory structure is as follows (note word-size is 16 bits, size units are in
 # Instructions
 
 Instructions are 16 bit words with the following segmentation:
-**IIII SSSS DDDT JJJP**
+**IIII AAAA BBBT JJJP**
 
 ## Instruction Map
 | Key  | Size   | Description                                                  |
 |------|--------|--------------------------------------------------------------|
 | IIII | 4 bits | Instruction bits, allows for up to 16 instructions           |
-| SSSS | 4 bits | Source, or first part of instruction                         |
-| DDD  | 3 bits | Destination (for instructions with a destination) Also used for second part of instruction |
+| AAAA | 4 bits | **A** part of instruction, also used for Source      |
+| BBB | 3 bits | **B** part of instruction, also used for Destination |
 | T    | 1 bit  | Signed/Unsigned operation                                    |
 | JJJ  | 3 bits | Jump, acts on the flags register                             |
 | P    | 1 bit  | Positive/Negative (modifier for the instruction)             |
 
 ## Instruction List
-| Bits | Mod | Action |
-|------|-----|--------|
-| 0000 |  1  | [Set Destination to value in Source](cpy) |
-| 0000 |  0  | [Set Destination to 0](st0) |
-| 0001 |  1  | [Set Dest to 1](st1) |
-| 0001 | 0 | [Set Dest to -1](stn) (signed value) | 
-| 0010 | 1 | [Increment Source and set to ALU Out register](inc) |
-| 0010 | 0 | [Decrement Source and set to ALU Out register](dec) |
-| 0011 | 1 | [Add Source to Dest and set to ALU Out register](add) |
-| 0011 | 0 | [Subtract Source to Dest and set to ALU Out register](sub) |
-| 0100 | 1 | [Multiply Source with Dest and set to ALU Out register](mul) |
-| 0100 | 0 | [Divide Source with Dest and set to ALU Out register](div) |
-| 0101 | 1 | [AND Source with Dest and set to ALU Out register](and) |
-| 0101 | 0 | [OR Source with Dest and set to ALU Out register](orr) |
-| 0110 | 1 | [NOT Source with Dest and set to ALU Out register](not) |
-| 0110 | 0 | [Negate Source with Dest and set to ALU Out register](neg) |
-| 0111 | 1 | [bit shift Source Left (<<) and set to ALU Out register](bsl) |
-| 0111 | 0 | [bit shift Source Right (>>) and set to ALU Out register](bsr) |
-| 1000 | 1 | [Set Destination to value in next 2 bytes](set) |
-| 1001 | 1 | [Function Call (stack increment)](fnc) |
-| 1001 | 0 | [Function Return (stack decrement)](fnr) |
+| Bits | Mod | Type | Action |
+|------|-----|------|--------|
+| 0000 |  1  | Other | [Set Destination to value in Source](cpy) |
+| 0000 |  0  | Set | [Set Destination to 0](st0) |
+| 0001 |  1  | Set | [Set Dest to 1](st1) |
+| 0001 | 0 | Set | [Set Dest to -1](stn) (signed value) | 
+| 0010 | 1 | ALU | [Increment Source and set to ALU Out register](inc) |
+| 0010 | 0 | ALU | [Decrement Source and set to ALU Out register](dec) |
+| 0011 | 1 | ALU | [Add Source to Dest and set to ALU Out register](add) |
+| 0011 | 0 | ALU | [Subtract Source to Dest and set to ALU Out register](sub) |
+| 0100 | 1 | ALU | [Multiply Source with Dest and set to ALU Out register](mul) |
+| 0100 | 0 | ALU | [Divide Source with Dest and set to ALU Out register](div) |
+| 0101 | 1 | ALU | [AND Source with Dest and set to ALU Out register](and) |
+| 0101 | 0 | ALU | [OR Source with Dest and set to ALU Out register](orr) |
+| 0110 | 1 | ALU | [NOT Source with Dest and set to ALU Out register](not) |
+| 0110 | 0 | ALU | [Negate Source with Dest and set to ALU Out register](neg) |
+| 0111 | 1 | ALU | [bit shift Source Left (<<) and set to ALU Out register](bsl) |
+| 0111 | 0 | ALU | [bit shift Source Right (>>) and set to ALU Out register](bsr) |
+| 1000 | 1 | Set | [Set Destination to value in next 2 bytes](set) |
+| 1001 | 1 | Other | [Function Call (stack increment)](fnc) |
+| 1001 | 0 | Other | [Function Return (stack decrement)](fnr) |
+
+* **ALU** operations are non-destructive, the results of those operations are stored in the ALU Out Register.
+* **Set** operations are destructive to the destination register, any value there will be overwritten by the result of the instruction.
+* **Other** operations are their own beasts, read each to understand what they do.
 
 ## Jump List
 
