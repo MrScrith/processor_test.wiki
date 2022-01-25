@@ -1,4 +1,4 @@
-FLAGS Register
+# FLAGS Register
 
 This register has a set of bits that are set and cleared in ALU operations and a set of bits that are set in CPU operations.
 
