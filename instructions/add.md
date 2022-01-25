@@ -1,6 +1,6 @@
 # Addition Instruction
 
-Adds the value in the **A** Register to the value in the **B** Register and sets the ALU Output register to the result.
+Adds the value in the **A** Register to the value in the **B** Register and sets the [ALU Output Register](ALU-Out-Register) to the result.
 
 This instruction clears the ALU portion of the FLAGS register and updates the FLAGS register for the resulting value.
 
