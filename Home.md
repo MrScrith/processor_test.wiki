@@ -18,18 +18,18 @@ The PyBox CPU has two different sizes for register addressing bits, 3 or 4 depen
 | 3 bit | 4 bit | Read/Write | Name |
 |-------|-------|------------|------|
 | 000 | 0000 | RW | [Jump Register](Jump-Register) |
-| 001 | 0001 | RW | [Memory Address Register](med_address_reg) |
-| 010 | 0010 | RW | [Memory Data Register](mem_data_reg) |
-| 011 | 0011 | RW | [General Purpose Register 1](gen_purpose_reg) |
-| 100 | 0100 | RW | [General Purpose Register 2](gen_purpose_reg) |
-| 101 | 0101 | RW | [General Purpose Register 3](gen_purpose_reg) |
-| 110 | 0110 | RW | [General Purpose Register 4](gen_purpose_reg) |
-| 111 | 0111 | RW | [General Purpose Register 5](gen_purpose_reg) |
-| NA | 1000 | R | [Instruction Register](ins_reg) |
-| NA | 1001 | R | [Program Counter (PC)](pc_reg) |
-| NA | 1010 | R | [Stack Register](stack_reg) |
-| NA | 1011 | R | [ALU Output Register](alu_out_reg) |
+| 001 | 0001 | RW | [Memory Address Register](Memory-Address-Register) |
+| 010 | 0010 | RW | [Memory Data Register](Memory-Data-Register) |
+| 011 | 0011 | RW | [General Purpose Register 1](General-Purpose-Register) |
+| 100 | 0100 | RW | [General Purpose Register 2](General-Purpose-Register) |
+| 101 | 0101 | RW | [General Purpose Register 3](General-Purpose-Register) |
+| 110 | 0110 | RW | [General Purpose Register 4](General-Purpose-Register) |
+| 111 | 0111 | RW | [General Purpose Register 5](General-Purpose-Register) |
+| NA | 1000 | R | [Instruction Register](Instruction-Register) |
+| NA | 1001 | R | [Program Counter (PC)](Program-Counter-Register) |
+| NA | 1010 | R | [Stack Register](Stack-Register) |
+| NA | 1011 | R | [ALU Output Register](ALU-Output-Register) |
 | NA | 1100 | NA | Unused |
 | NA | 1101 | NA | Unused |
 | NA | 1110 | NA | Unused |
-| NA | 1111 | R | [FLAGS register](flags_reg) |
+| NA | 1111 | R | [FLAGS register](FLAGS-Register) |
