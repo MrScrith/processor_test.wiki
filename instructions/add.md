@@ -1,5 +1,10 @@
-Addition
+# Addition Instruction
 
-Adds the value in the source register to the value in the Destination (second part) register and sets the ALU Output register to the result.
+Adds the value in the **A** Register to the value in the **B** Register and sets the ALU Output register to the result.
 
-This instruction updates the FLAGS register
+This instruction clears the ALU portion of the FLAGS register and updates the FLAGS register for the resulting value.
+
+The Add operation result can set the following flags:
+**Carry Flag** when result of **A** + **B** is greater than an unsigned short, or greater than a signed short when the operation is signed.
+**Zero Flag** when the result of **A** + **B** rolls over to 0 for unsigned, or results in 0 for signed operation.
+**Negative Flag** when the result of **A** + **B** results in a negative number.
