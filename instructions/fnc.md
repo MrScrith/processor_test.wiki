@@ -4,7 +4,7 @@ This is a "Stack Next" (function call) instruction
 
 The stack process is a complicated multi-step process:
 
-1. The [Memory Address Register](Memory-Address-Register) is loaded with value in the Stack Register
+1. The [Memory Address Register](Memory-Address-Register) is loaded with value in the [Stack Register](Stack-Register)
    * The [Stack Register](Stack-Register) points to the start of stack in memory, the value at that location in memory (stack + 0) is the next available address for variables (aka. the end of the stack).
 2. Current stack address is pushed into [memory](Memory-Data-Register), value in [Memory Address Register](Memory-Address-Register) is incremented.
 3. Next [Program Counter (PC)](Program-Counter-Register) value (next instruction after function return) is pushed to memory, value in [Memory Address Register](Memory-Address-Register) is incremented.
