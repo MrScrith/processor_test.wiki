@@ -32,4 +32,4 @@ The PyBox CPU has two different sizes for register addressing bits, 3 or 4 depen
 | NA | 1100 | NA | Unused |
 | NA | 1101 | NA | Unused |
 | NA | 1110 | NA | Unused |
-| NA | 1111 | R | [FLAGS register](FLAGS-Register) |
+| NA | 1111 | R | [FLAGS Register](FLAGS-Register) |
