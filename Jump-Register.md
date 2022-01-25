@@ -4,7 +4,7 @@ The Jump Register is the address to jump to for the Jump part of an instruction.
 
 The Jump Register is Read and Write accessible by any instruction.
 
-## Address
+# Address
 | bits | Use |
 |------|-----|
 |  000 | Used as a **B** or Destination in an instruction |
