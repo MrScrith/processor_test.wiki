@@ -75,11 +75,11 @@ The PyBox CPU has two different sizes for register addressing bits, 3 or 4 depen
 | 000 | 0000 | RW | [Jump Register](Jump-Register) |
 | 001 | 0001 | RW | [Memory Address Register](Memory-Address-Register) |
 | 010 | 0010 | RW | [Memory Data Register](Memory-Data-Register) |
-| 011 | 0011 | RW | [General Purpose Register 1](General-Purpose-Register) |
-| 100 | 0100 | RW | [General Purpose Register 2](General-Purpose-Register) |
-| 101 | 0101 | RW | [General Purpose Register 3](General-Purpose-Register) |
-| 110 | 0110 | RW | [General Purpose Register 4](General-Purpose-Register) |
-| 111 | 0111 | RW | [General Purpose Register 5](General-Purpose-Register) |
+| 011 | 0011 | RW | [General Purpose Register 1](General-Purpose-Registers) |
+| 100 | 0100 | RW | [General Purpose Register 2](General-Purpose-Registers) |
+| 101 | 0101 | RW | [General Purpose Register 3](General-Purpose-Registers) |
+| 110 | 0110 | RW | [General Purpose Register 4](General-Purpose-Registers) |
+| 111 | 0111 | RW | [General Purpose Register 5](General-Purpose-Registers) |
 | NA | 1000 | R | [Instruction Register](Instruction-Register) |
 | NA | 1001 | R | [Program Counter (PC)](Program-Counter-Register) |
 | NA | 1010 | R | [Stack Register](Stack-Register) |
