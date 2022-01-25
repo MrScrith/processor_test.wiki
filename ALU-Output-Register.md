@@ -6,7 +6,7 @@ The ALU register is considered a 'read only' register, the value only changes as
 
 The ALU register can be an input to an ALU operation, the values of the ALU input are latched as the first step in the operation, and the ALU output is latched as the last step in the operation.
 
-## Address
+# Address
 | bits | Use |
 |------|-----|
 | 1011 | Used as an **A** or Source in an instruction |
