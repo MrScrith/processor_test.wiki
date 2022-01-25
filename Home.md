@@ -17,7 +17,7 @@ The PyBox CPU has two different sizes for register addressing bits, 3 or 4 depen
 
 | 3 bit | 4 bit | Read/Write | Name |
 |-------|-------|------------|------|
-| 000 | 0000 | RW | [Jump Register](JumpRegister) |
+| 000 | 0000 | RW | [Jump Register](Jump-Register) |
 | 001 | 0001 | RW | [Memory Address Register](med_address_reg) |
 | 010 | 0010 | RW | [Memory Data Register](mem_data_reg) |
 | 011 | 0011 | RW | [General Purpose Register 1](gen_purpose_reg) |
