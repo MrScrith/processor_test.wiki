@@ -4,10 +4,14 @@ This is a "Stack Previous" (function return) instruction
 
 The stack process is a complicated multi-step process:
 
-1. Value of [Stack Register](Stack-Register) is decremented by **one** and written to the [Memory Address Register](Memory-Address-Register) (Stack - 1)
+1. Value of [Stack Register](Stack-Register) is decremented by **one** and written to the [Memory Address Register](Memory-Address-Register)
+   * mem_add_reg = stack - 1
 2. Value of [Memory Data Register](Memory-Data-Register) is written to the [Program Counter (PC) Register](Program-Counter-Register)
+   * pc_reg = mem_data_reg
 3. Value of [Stack Register](Stack-Register) is decremented by **two** and written to the [Memory Address Register](Memory-Address-Register) (Stack - 2)
+   * mem_add_reg = stack - 2
 4. Value of [Memory Data Register](Memory-Data-Register) is written to the [Stack Register](Stack-Register)
+   * stack_reg = mem_data_reg
 5. Execution continues after previous function call.
 
 NOTE: Because this handles it's own jump, any jump instruction that is tacked on is ignored.
