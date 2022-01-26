@@ -61,7 +61,7 @@ Jumps are based off of the flags register, not the instruction result. As a resu
 | Bits | Jumps | Flags |
 |------|-------|-------|
 | 000 | No Jump | |
-| 001 | If Comp > 0 jump | | !N, !Z |
+| 001 | If Comp > 0 jump | !N, !Z |
 | 010 | If Comp = 0 jump | Z |
 | 011 | If Comp >= 0 jump | !N |
 | 100 | if comp < 0 jump | N |
