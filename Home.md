@@ -56,21 +56,21 @@ Instructions are 16 bit words with the following segmentation:
 
 ## Jump List
 
-Jumps are based off of the flags register, not the instruction result. As a result instructions that don't clear the ALU flags (like [SET](set)) can be run after the ALU operation and contain the jump instruction.
+Jumps are based off of the flags register, not the instruction result. As a result instructions that don't clear the ALU [Flags](FLAGS-Register) (like [SET](set)) can be run after the ALU operation and contain the jump instruction.
 
-| Bits | Jumps | Flags |
+| Bits | Jumps | [Flags](FLAGS-Register) |
 |------|-------|-------|
 | 000 | No Jump | |
-| 001 | If Comp > 0 jump | !N, !Z |
-| 010 | If Comp = 0 jump | Z |
-| 011 | If Comp >= 0 jump | !N |
-| 100 | if comp < 0 jump | N |
-| 101 | if comp <= 0 jump | N Z |
-| 110 | if comp != 0 jump | !Z |
+| 001 | If Comp > 0 jump | [!N, !Z](FLAGS-Register) |
+| 010 | If Comp = 0 jump | [Z](FLAGS-Register) |
+| 011 | If Comp >= 0 jump | [!N](FLAGS-Register) |
+| 100 | if comp < 0 jump | [N](FLAGS-Register) |
+| 101 | if comp <= 0 jump | [N Z](FLAGS-Register) |
+| 110 | if comp != 0 jump | [!Z](FLAGS-Register) |
 | 111 | jump | |
 
 # Registers
-The PyBox CPU has two different sizes for register addressing bits, 3 or 4 depending on if it's a read/write or read-only register, read/write registers are 3 bits long address, read-only are 4 bit long addressing. This applies to "Source" (A) or Destination (B) addressing.
+The PyBox CPU has two different sizes for register addressing bits, 3 or 4 depending on if it's a read/write or read-only register, read/write registers are 3 bit long addresses, read-only are 4 bit long addresses. This applies to "Source" (A) or Destination (B) addressing.
 
 | 3 bit | 4 bit | Read/Write | Name |
 |-------|-------|------------|------|
