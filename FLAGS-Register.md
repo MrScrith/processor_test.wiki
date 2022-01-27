@@ -5,7 +5,7 @@ This register has a set of bits that are set and cleared in ALU operations and a
 |--------|--------|-----|
 | RE | 00 0000 000 | NZBC |
 
-The ALU flags are cleared at the start of an ALU operation and are set as the result of an ALU operation. Instructions that don't utilize the ALU ([CPY](cpy), [SET](set), [FNC](fnc), [FNR](fnr)) do not clear or set the ALU Flags. Reading the Flags register does not reset the ALU flags.
+The ALU flags are cleared at the start of an ALU operation and are set as the result of an ALU operation. Instructions that don't utilize the ALU ([CPY](cpy), [SET](set), [FNC](fnc), [FNR](fnr)) do not clear or set the ALU Flags. Reading the Flags register clears the System flags but not the ALU flags.
 
 # ALU Flags
 | Letter | Name | Description | Instructions |
@@ -27,7 +27,7 @@ Actions/situations that will cause the Error Flag being set include
 * Writing to OS ROM (permanently read-only)
 * Dividing by 0
 * Invalid address (RAM/Peripheral) in the [Jump Register](Jump-Register)
-* Invalid Source (A) register (one of the Unused Registers)
+* Invalid Source (**A**) or Destination (**B**) register (one of the Unused Registers)
 
 # Address
 | bits | Use |
