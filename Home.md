@@ -3,7 +3,7 @@
 The CPU under test here is designed with the intention of making a Minecraft MOD with this design as the cpu/computer, so this is designed for an environment where there are limited clock cycles handled per call (to be called in the 'tick' event in MC). It is also designed to have user-created objects for the ROM (will have some pre-defined but will leave the design simple so others can create their own), and for peripherals.
 
 # Memory Map
-The Memory structure is as follows (note word-size is 16 bits, size units are in kilo-words.
+The Memory structure is as follows (note word-size is 16 bits, size units are in kilo-words).
 
 | Address range   | Size  | Purpose            |
 |-----------------|-------|--------------------|
