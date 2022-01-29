@@ -13,4 +13,3 @@ If multiple shifts are needed (code needs to shift 6 bits) multiple calls will h
 
 The BSL operation result can set the following [FLAGS](Flags-Register):
 * **Zero Flag** when the result of **A** << 1 results in 0.
-* **Negative Flag** when the result of **A** << 1 results in a negative number.
