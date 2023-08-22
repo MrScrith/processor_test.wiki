@@ -1,4 +1,4 @@
-# Addition Instruction
+# Addition Instruction (Signed)
 
 Adds the value in the **A** Register to the value in the **B** Register and sets the [ALU Output Register](ALU-Out-Register) to the result.
 
