@@ -7,10 +7,10 @@ The Memory structure is as follows (note word-size is 16 bits, size units are in
 
 | Address range   | Size  | Purpose            |
 |-----------------|-------|--------------------|
-| 0x0000 - 0x1FFF | 8kw   | OS ROM             |
-| 0x2000 - 0x3FFF | 8kw   | Peripherals        |
-| 0x4000 - 0x7FFF | 16kw  | User RAM           |
-| 0x8000 - 0xFFFF | 32kw  | User ROM           |
+| 0x0000 - 0x1FFF | 8kb   | OS ROM             |
+| 0x2000 - 0x3FFF | 8kb   | Peripherals        |
+| 0x4000 - 0x7FFF | 16kb  | User RAM           |
+| 0x8000 - 0xFFFF | 32kb  | User ROM           |
 
 # Instructions
 
