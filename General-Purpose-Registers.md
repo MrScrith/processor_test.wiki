@@ -7,13 +7,11 @@ The General Purpose Registers are Read and Write accessible by any instruction.
 # Addresses
 | GP# | bits | Use |
 |-----|------|-----|
-| 1 |  011 | Used as a **B** or Destination in an instruction |
-| 1 | 0011 | Used as an **A** or Source in an instruction |
-| 2 |  100 | Used as a **B** or Destination in an instruction |
-| 2 | 0100 | Used as an **A** or Source in an instruction |
-| 3 |  101 | Used as a **B** or Destination in an instruction |
-| 3 | 0101 | Used as an **A** or Source in an instruction |
-| 4 |  110 | Used as a **B** or Destination in an instruction |
-| 4 | 0110 | Used as an **A** or Source in an instruction |
-| 5 |  111 | Used as a **B** or Destination in an instruction |
-| 5 | 0111 | Used as an **A** or Source in an instruction |
+| 0 | 0100 | Used as an **A** (Source) or **B** (Destination) in an instruction |
+| 1 | 0101 | Used as an **A** (Source) or **B** (Destination) in an instruction |
+| 2 | 0110 | Used as an **A** (Source) or **B** (Destination) in an instruction |
+| 3 | 0111 | Used as an **A** (Source) or **B** (Destination) in an instruction |
+| 4 | 1000 | Used as an **A** (Source) or **B** (Destination) in an instruction |
+| 5 | 1001 | Used as an **A** (Source) or **B** (Destination) in an instruction |
+| 6 | 1010 | Used as an **A** (Source) or **B** (Destination) in an instruction |
+| 7 | 1011 | Used as an **A** (Source) or **B** (Destination) in an instruction |
