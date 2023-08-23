@@ -9,5 +9,4 @@ The Memory Data Register is Read and Write accessible by any instruction.
 # Address
 | bits | Use |
 |------|-----|
-|  010 | Used as a **B** or Destination in an instruction |
-| 0010 | Used as an **A** or Source in an instruction |
+| 0011 | Used as an **A** or Source in an instruction |
