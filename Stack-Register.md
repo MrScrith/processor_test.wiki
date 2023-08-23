@@ -39,5 +39,4 @@ Memory:
 # Address
 | bits | Use |
 |------|-----|
-| 1010 | Used as an **A** or Source in an instruction |
-| NA | Not usable as a **B** or Destination in an instruction |
+| 1101 | Used as an **A** or Source in an instruction |
