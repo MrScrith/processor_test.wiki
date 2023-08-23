@@ -27,10 +27,9 @@ Actions/situations that will cause the Error Flag being set include
 * Writing to OS ROM (permanently read-only)
 * Dividing by 0
 * Invalid address (RAM/Peripheral) in the [Jump Register](Jump-Register)
-* Invalid Source (**A**) or Destination (**B**) register (one of the Unused Registers)
+* Invalid Destination (**B**) register (one of the Read Only Registers)
 
 # Address
 | bits | Use |
 |------|-----|
-| 1111v| Used as an **A** or Source in an instruction |
-| NA | Not usable as a **B** or Destination in an instruction |
+| 1111 | Used as an **A** or Source in an instruction |
