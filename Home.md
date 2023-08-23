@@ -77,7 +77,7 @@ Jumps are based off of the flags register, not the instruction result. As a resu
 The PyBox CPU has two registers for "Source" (A) or Destination (B) addressing.
 
 | bits | Read/Write | Name |
-|------|-------|------------|------|
+|------|----|------------|
 | 0000 | RW | [Jump Offset Register](Jump-Offset-Register) |
 | 0001 | RW | [Jump Register](Jump-Register) |
 | 0010 | RW | [Memory Address Register](Memory-Address-Register) |
