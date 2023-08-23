@@ -9,5 +9,4 @@ The ALU register can be an input to an ALU operation, the values of the ALU inpu
 # Address
 | bits | Use |
 |------|-----|
-| 1011 | Used as an **A** or Source in an instruction |
-| NA | Not usable as a **B** or Destination in an instruction |
+| 1110 | Used as an **A** or Source in an instruction |
