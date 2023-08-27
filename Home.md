@@ -91,6 +91,6 @@ The PyBox CPU has two registers for "Source" (A) or Destination (B) addressing.
 | 1010 | RW | [General Purpose Register 6](General-Purpose-Registers) |
 | 1011 | RW | [General Purpose Register 7](General-Purpose-Registers) |
 | 1100 | R | [Program Counter (PC)](Program-Counter-Register) |
-| 1101 | R | [Stack Register](Stack-Register) |
+| 1101 | RW | [Stack Register](Stack-Register) |
 | 1110 | R | [ALU Output Register](ALU-Output-Register) |
 | 1111 | R | [FLAGS Register](FLAGS-Register) |
