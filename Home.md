@@ -5,54 +5,57 @@ The CPU under test here is designed with the intention of making a Minecraft MOD
 # Memory Map
 The Memory structure is as follows (note word-size is 16 bits, size units are in kilo-words).
 
-| Address range   | Size  | Purpose            |
-|-----------------|-------|--------------------|
-| 0x0000 - 0x1FFF | 8kb   | OS ROM             |
-| 0x2000 - 0x3FFF | 8kb   | Peripherals        |
-| 0x4000 - 0x7FFF | 16kb  | User RAM           |
-| 0x8000 - 0xFFFF | 32kb  | User ROM           |
+| Address range   | Size  | Size  | Purpose            |
+|                 | Bytes | Words |                    |
+|-----------------|-------|-------|--------------------|
+| 0x0000 - 0x1FFF | 8kb   | 4096  | OS ROM             |
+| 0x2000 - 0x3FFF | 8kb   | 4096  | Peripherals        |
+| 0x4000 - 0x7FFF | 16kb  | 8192  | User ROM           |
+| 0x8000 - 0xFFFF | 32kb  | 16383 | User RAM           |
 
 # Instructions
 
 Instructions are 16 bit words with the following segmentation:
-**IIIII JJJ AAAA BBBB**
+**IIII SSSS DDDD JJJM**
 
 ## Instruction Map
 | Key   | Size   | Description                                                  |
 |-------|--------|--------------------------------------------------------------|
-| IIIII | 5 bits | Instruction bits, allows for up to 32 instructions           |
+| IIII  | 4 bits | Instruction bits, allows for up to 16 instructions           |
+| SSSS  | 4 bits | Source for instruction                                       |
+| DDDD  | 4 bits | Destination for instruct                                     |
 | JJJ   | 3 bits | Jump, acts on the flags register                             |
-| AAAA  | 4 bits | **A** part of instruction, also used for Source              |
-| BBBB  | 4 bits | **B** part of instruction, also used for Destination         |
+| M     | 1 bit  | Modifier / Signed bit                                        |
 
 ## Instruction List
-| Bits | Type | Action |
-|------|------|--------|
-| 00000 | Other | [Set Destination to value in Source](cpy) |
-| 00001 | Set | [Set Destination to 0](st0) |
-| 00010 | Set | [Set Dest to 1](st1) |
-| 00011 | Set | [Set Dest to -1](stn) (signed value) | 
-| 00100 | ALU | [Increment Source and set to ALU Out register (Unsigned)](uinc) |
-| 00101 | ALU | [Increment Source and set to ALU Out register (Signed)](sinc) |
-| 00110 | ALU | [Decrement Source and set to ALU Out register (Unsigned)](udec) |
-| 00111 | ALU | [Decrement Source and set to ALU Out register (Signed)](sdec) |
-| 01000 | ALU | [Add Source to Dest and set to ALU Out register (Unsigned)](uadd) |
-| 01001 | ALU | [Add Source to Dest and set to ALU Out register (Signed)](sadd) |
-| 01010 | ALU | [Subtract Source to Dest and set to ALU Out register (Unsigned)](usub) |
-| 01011 | ALU | [Subtract Source to Dest and set to ALU Out register (Signed)](ssub) |
-| 01100 | ALU | [Multiply Source with Dest and set to ALU Out register (Unsigned)](umul) |
-| 01101 | ALU | [Multiply Source with Dest and set to ALU Out register (Signed)](smul) |
-| 01110 | ALU | [Divide Source with Dest and set to ALU Out register (Unsigned)](udiv) |
-| 01111 | ALU | [Divide Source with Dest and set to ALU Out register (Signed)](sdiv) |
-| 10000 | ALU | [AND Source with Dest and set to ALU Out register](and) |
-| 10001 | ALU | [OR Source with Dest and set to ALU Out register](orr) |
-| 10010 | ALU | [NOT Source with Dest and set to ALU Out register](not) |
-| 10011 | ALU | [Negate Source with Dest and set to ALU Out register](neg) |
-| 10100 | ALU | [bit shift Source Left (<<) and set to ALU Out register](bsl) |
-| 10101 | ALU | [bit shift Source Right (>>) and set to ALU Out register](bsr) |
-| 10110 | Set | [Set Destination to value in next 2 bytes](set) |
-| 10111 | Other | [Function Call (stack increment)](fnc) |
-| 11000 | Other | [Function Return (stack decrement)](fnr) |
+| Bits   | Type | Action |
+| IIII-M |      |        |
+|--------|------|--------|
+| 0000-0 | Other | [Set Destination to value in Source](cpy) |
+| 0000-1 | Set | [Set Destination to 0](st0) |
+| 0001-0 | Set | [Set Dest to 1](st1) |
+| 0001-1 | Set | [Set Dest to -1](stn) (signed value) | 
+| 0010-0 | ALU | [Increment Source and set to ALU Out register (unsigned)](uinc) |
+| 0010-1 | ALU | [Increment Source and set to ALU Out register (signed)](sinc) |
+| 0011-0 | ALU | [Decrement Source and set to ALU Out register (unsigned)](udec) |
+| 0011-1 | ALU | [Decrement Source and set to ALU Out register (signed)](sdec) |
+| 0100-0 | ALU | [Add Source to Dest and set to ALU Out register (unsigned)](uadd) |
+| 0100-1 | ALU | [Add Source to Dest and set to ALU Out register (signed)](sadd) |
+| 0101-0 | ALU | [Subtract Source from Dest and set to ALU Out register (unsigned)](usub) |
+| 0101-1 | ALU | [Subtract Source from Dest and set to ALU Out register (signed)](ssub) |
+| 0110-0 | ALU | [Multiply Source with Dest and set to ALU Out register (unsigned)](umul) |
+| 0110-1 | ALU | [Multiply Source with Dest and set to ALU Out register (signed)](smul) |
+| 0111-0 | ALU | [Divide Source by Dest and set to ALU Out register (unsigned)](udiv) |
+| 0111-1 | ALU | [Divide Source by Dest and set to ALU Out register (signed)](sdiv) |
+| 1000-0 | ALU | [AND Source with Dest and set to ALU Out register](and) |
+| 1000-1 | ALU | [OR Source with Dest and set to ALU Out register](orr) |
+| 1001-0 | ALU | [NOT Source and set to ALU Out register](not) |
+| 1001-1 | ALU | [Negate Source (signed operation) and set to ALU Out register](neg) |
+| 1010-0 | ALU | [bit shift Source Left (<<) and set to ALU Out register](bsl) |
+| 1010-1 | ALU | [bit shift Source Right (>>) and set to ALU Out register](bsr) |
+| 1011-0 | Set | [Set Destination to value in next 2 bytes](set) |
+| 1100-0 | Other | [Function Call (stack increment)](fnc) |
+| 1100-1 | Other | [Function Return (stack decrement)](fnr) |
 
 * **ALU** operations are non-destructive, the results of those operations are stored in the ALU Out Register.
 * **Set** operations are destructive to the destination register, any value there will be overwritten by the result of the instruction.
@@ -73,8 +76,8 @@ Jumps are based off of the flags register, not the instruction result. As a resu
 | 110 | if comp != 0 jump | [!Z](FLAGS-Register) |
 | 111 | jump | |
 
-# Registers
-The PyBox CPU has two registers for "Source" (A) or Destination (B) addressing.
+## Registers
+The PyBox CPU has two registers for "Source" (SSSS) or Destination (DDD) addressing. Registers that have 3rd bit set (1000) can be used as source only (meaning they can't be used for copy or set operations) due to being system registers and can only be updated via system operations.
 
 | bits | Read/Write | Name |
 |------|----|------------|
@@ -94,3 +97,16 @@ The PyBox CPU has two registers for "Source" (A) or Destination (B) addressing.
 | 1101 | RW | [Stack Register](Stack-Register) |
 | 1110 | R | [ALU Output Register](ALU-Output-Register) |
 | 1111 | R | [FLAGS Register](FLAGS-Register) |
+
+
+## Flags
+**RE00 0000 0000 NZBC**
+
+| Bit | Name | Action |
+|-----|--------------|------------------------------------------------------------|
+|  C  | Carry bit    | Set to 1 if an add operation produces a carry |
+|  B  | Borrow bit   | Set to 1 if a subtraction operation produced a borrow |
+|  Z  | Zero bit     | Set to 1 if result of operation is 0 |
+|  N  | Negative bit | Set to 1 if result is negative |
+|  R  | Reset bit    | Set if a warm-reset happened. |
+|  E  | Error bit    | Set if there was an error condition that caused the reset. |
