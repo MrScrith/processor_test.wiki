@@ -1,6 +1,6 @@
 # Decrement (Signed)
 
-Decrement the value in the source register by 1 and sets the [ALU Output register](Alu-Output-Register) to the result
+Decrement the value in the source register by 1 and sets the source to the result
 
 The Decrement instruction clears the ALU portion of the [FLAGS register](FLAGS-Register) and updates the [FLAGS register](FLAGS-Register) for the resulting value.
 
