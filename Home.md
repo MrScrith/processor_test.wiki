@@ -35,10 +35,10 @@ Instructions are 16 bit words with the following segmentation:
 | 0000-1 | Set | [Set Destination to 0](st0) |
 | 0001-0 | Set | [Set Dest to 1](st1) |
 | 0001-1 | Set | [Set Dest to -1](stn) (signed value) | 
-| 0010-0 | ALU | [Increment Source and set to ALU Out register (unsigned)](uinc) |
-| 0010-1 | ALU | [Increment Source and set to ALU Out register (signed)](sinc) |
-| 0011-0 | ALU | [Decrement Source and set to ALU Out register (unsigned)](udec) |
-| 0011-1 | ALU | [Decrement Source and set to ALU Out register (signed)](sdec) |
+| 0010-0 | Set | [Increment Source and set source to new value (unsigned)](uinc) |
+| 0010-1 | Set | [Increment Source and set source to new value (signed)](sinc) |
+| 0011-0 | Set | [Decrement Source and set source to new value (unsigned)](udec) |
+| 0011-1 | Set | [Decrement Source and set source to new value (signed)](sdec) |
 | 0100-0 | ALU | [Add Source to Dest and set to ALU Out register (unsigned)](uadd) |
 | 0100-1 | ALU | [Add Source to Dest and set to ALU Out register (signed)](sadd) |
 | 0101-0 | ALU | [Subtract Source from Dest and set to ALU Out register (unsigned)](usub) |
