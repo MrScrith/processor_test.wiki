@@ -58,7 +58,7 @@ Instructions are 16 bit words with the following segmentation:
 | 1100-1 | Other | [Function Return (stack decrement)](fnr) |
 
 * **ALU** operations are non-destructive, the results of those operations are stored in the ALU Out Register.
-* **Set** operations are destructive to the destination register, any value there will be overwritten by the result of the instruction.
+* **Set** operations are destructive, if there is a destination register the output will overwrite the destination, if there is just a source it will overwrite the source register, any value there will be overwritten by the result of the instruction.
 * **Other** operations are their own beasts, read each to understand what they do.
 
 ## Jump List
